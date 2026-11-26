@@ -1,0 +1,96 @@
+{
+  "rows": {
+    "human_votes_all": 3355,
+    "human_votes_expert": 2668,
+    "human_votes_author": 687,
+    "gpt4_verdicts": 2400,
+    "questions": 80,
+    "comparisons_with_repeat_judge": 0
+  },
+  "S1": {
+    "gpt_human_pooled": {
+      "estimate": 0.6585457271364318,
+      "n_vote_pairs": 2668,
+      "ci_question_bootstrap": [
+        0.6266025641025641,
+        0.6875250701965503
+      ],
+      "estimate_if_same_judge_pairs_kept": 0.6585457271364318
+    },
+    "gpt_human_turn1": {
+      "estimate": 0.659717051377513,
+      "n_vote_pairs": 1343
+    },
+    "gpt_human_turn2": {
+      "estimate": 0.6573584905660378,
+      "n_vote_pairs": 1325
+    },
+    "human_human_pooled": {
+      "estimate": 0.6477591036414566,
+      "n_vote_pairs": 1428,
+      "ci_question_bootstrap": [
+        0.6130790190735694,
+        0.6835820895522388
+      ],
+      "estimate_if_same_judge_pairs_kept": 0.6477591036414566
+    },
+    "human_human_turn1": {
+      "estimate": 0.6296809986130375,
+      "n_vote_pairs": 721
+    },
+    "human_human_turn2": {
+      "estimate": 0.6661951909476662,
+      "n_vote_pairs": 707
+    }
+  },
+  "S2": {
+    "gpt_human_pooled": {
+      "estimate": 0.8461984910040626,
+      "n_vote_pairs": 1723,
+      "ci_question_bootstrap": [
+        0.8181818181818182,
+        0.8727498448168839
+      ],
+      "estimate_if_same_judge_pairs_kept": 0.8461984910040626
+    },
+    "gpt_human_turn1": {
+      "estimate": 0.8463329452852154,
+      "n_vote_pairs": 859
+    },
+    "gpt_human_turn2": {
+      "estimate": 0.8460648148148148,
+      "n_vote_pairs": 864
+    },
+    "human_human_pooled": {
+      "estimate": 0.8142707240293809,
+      "n_vote_pairs": 953,
+      "ci_question_bootstrap": [
+        0.7766323024054983,
+        0.8523255813953489
+      ],
+      "estimate_if_same_judge_pairs_kept": 0.8142707240293809
+    },
+    "human_human_turn1": {
+      "estimate": 0.8100208768267223,
+      "n_vote_pairs": 479
+    },
+    "human_human_turn2": {
+      "estimate": 0.8185654008438819,
+      "n_vote_pairs": 474
+    }
+  },
+  "gpt4_inconsistent": {
+    "all": [
+      380,
+      2400
+    ],
+    "turn 1": [
+      188,
+      1200
+    ],
+    "turn 2": [
+      192,
+      1200
+    ]
+  }
+}

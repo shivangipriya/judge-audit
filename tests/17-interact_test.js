@@ -1,0 +1,34 @@
+// Injected after the demo script by test_demo.py; writes PASS/FAIL lines into #testlog.
+const log=[];const ok=(c,m)=>log.push((c?"PASS ":"FAIL ")+m);
+const q=s=>document.querySelector(s);
+ok(!!q("#pick"),"pick buttons shown initially");
+ok(!/GPT-4 preferred/.test(q("#cases").innerText),"verdicts hidden before choice");
+ok(!q("#cases .win")&&!q("#cases .hw"),"no highlight before choice");
+q('#pick button[data-p="1"]').click();
+ok(/GPT-4 preferred/.test(q("#cases").innerText),"verdicts shown after choice");
+ok(/not saved and is not part of the research data/.test(q("#cases").innerText),"local choice labelled");
+ok(/you judged 1/.test(q("#tally").innerText),"tally 1");
+q("#again").click();
+ok(!!q("#pick")&&!/GPT-4 preferred/.test(q("#cases").innerText),"hide again works");
+q('#pick button[data-p="0"]').click();q("#next").click();
+ok(!!q("#pick"),"next case hides verdicts");
+q("#cat").value="3";q("#cat").dispatchEvent(new Event("change"));
+ok(/Math/.test(q("#cases").innerText)||/No disagreement/.test(q("#cases").innerText),"category filter applies to cases");
+ok(/1 of/.test(q("#pos").innerText),"filter resets position");
+q('#turn button[data-v="2"]').click();
+ok(q('#turn button[data-v="2"]').getAttribute("aria-pressed")==="true","turn pressed state");
+q("#reset").click();
+ok(q("#cat").value==="-1"&&q('#setup button[data-v="S2"]').getAttribute("aria-pressed")==="true","reset restores filters");
+q('#pair').value="2";q("#pair").dispatchEvent(new Event("change"));q("#cat").value="7";q("#cat").dispatchEvent(new Event("change"));
+ok(q("#res").innerText.length>20,"combined filters render without error");
+ok(document.querySelectorAll("#pick button").length===0||document.querySelectorAll("#pick button").length===3,"3 pick buttons or empty state");
+// tally: same case chosen twice counts once, latest choice wins
+q("#reset").click();
+q('#pick button[data-p="0"]').click();q("#again").click();q('#pick button[data-p="0"]').click();q("#again").click();q('#pick button[data-p="2"]').click();
+ok(/you judged 1 cases/.test(q("#tally").innerText),"repeat on same case counts once");
+q("#next").click();q('#pick button[data-p="1"]').click();
+ok(/you judged 2 cases/.test(q("#tally").innerText),"second case counts");
+q("#prev").click();ok(!!q("#pick"),"returning to a case hides verdicts again");
+ok(/Read both complete answers/.test(q("#cases").innerText),"read-complete prompt");
+ok(!/ \.\.\.$/m.test(q("#cases").innerText),"no truncation marker");
+const t=document.createElement("pre");t.id="testlog";t.textContent=log.join("\n");document.body.appendChild(t);
